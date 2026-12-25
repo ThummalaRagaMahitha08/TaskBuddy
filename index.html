@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="TaskBuddy helps you organize your day, one task at a time.">
+    <title>TaskBuddy — Your day, in focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#dashboard" data-view="dashboard" aria-label="TaskBuddy dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="m9 16 4.5 4.5L23 11" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>taskbuddy<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Workspace navigation">
+          <button class="nav-item is-active" type="button" data-view="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="tasks">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>My Tasks</span><span class="nav-count" id="nav-task-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="today">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3M8 16.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Today</span>
+          </button>
+          <button class="nav-item" type="button" data-view="calendar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Calendar</span>
+          </button>
+          <button class="nav-item" type="button" data-view="upcoming">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5h16M5.5 15V9.5a6.5 6.5 0 0 1 13 0V15l2 2H3.5l2-2ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Upcoming</span>
+          </button>
+          <button class="nav-item" type="button" data-view="completed">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 2.6 2.6L16.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Completed</span>
+          </button>
+          <button class="nav-item settings-nav" type="button" data-view="settings">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <span class="tip-icon" aria-hidden="true">✦</span>
+            <strong>Small steps, big things.</strong>
+            <p>Make today count, one task at a time.</p>
+          </div>
+          <div class="profile-card">
+            <span class="avatar" aria-hidden="true">TB</span>
+            <span class="profile-copy"><strong>TaskBuddy</strong><small>Your focus space</small></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+      <button class="drawer-backdrop" id="drawer-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1" hidden></button>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="topbar-date"></span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+              <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="dashboard-view" id="dashboard-view">
+            <section class="welcome" aria-labelledby="welcome-title">
+              <div class="welcome-copy-wrap">
+                <p class="eyebrow" id="today-date">YOUR DAY</p>
+                <h1 id="welcome-title">Good morning, <span>let’s focus.</span></h1>
+                <p class="welcome-copy">A little progress each day adds up to big results. You’ve got this.</p>
+              </div>
+              <div class="welcome-art" aria-hidden="true">
+                <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+                <span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✦</span>
+                <span class="art-circle"><span>✓</span></span>
+              </div>
+            </section>
+
+            <section class="analytics-section" aria-labelledby="analytics-title">
+              <div class="analytics-heading">
+                <div>
+                  <p class="eyebrow panel-eyebrow">YOUR PRODUCTIVITY</p>
+                  <h2 id="analytics-title">Productivity analytics</h2>
+                </div>
+                <span class="analytics-period-label">Last 7 days</span>
+              </div>
+
+              <section class="stats-grid" aria-label="Productivity summary">
+                <article class="stat-card stat-total">
+                  <div class="stat-topline"><span class="stat-label">Total tasks</span><span class="stat-icon icon-total" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+                  <strong class="stat-number" id="total-count">0</strong><span class="stat-caption">across your workspace</span>
+                </article>
+                <article class="stat-card stat-pending">
+                  <div class="stat-topline"><span class="stat-label">Pending</span><span class="stat-icon icon-pending" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                  <strong class="stat-number" id="pending-count">0</strong><span class="stat-caption">ready when you are</span>
+                </article>
+                <article class="stat-card stat-completed">
+                  <div class="stat-topline"><span class="stat-label">Completed</span><span class="stat-icon icon-completed" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span></div>
+                  <strong class="stat-number" id="completed-count">0</strong><span class="stat-caption">look at you go</span>
+                </article>
+                <article class="stat-card stat-progress">
+                  <div class="stat-topline"><span class="stat-label">Completion rate</span><span class="progress-percent" id="progress-percent">0%</span></div>
+                  <div class="progress-track" role="progressbar" aria-label="Completion rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span class="progress-fill" id="progress-fill"></span></div>
+                  <span class="stat-caption" id="progress-caption">of all tasks completed</span>
+                </article>
+              </section>
+
+              <div class="analytics-grid">
+                <section class="chart-card" aria-labelledby="weekly-title">
+                  <div class="chart-card-heading">
+                    <div>
+                      <p class="eyebrow panel-eyebrow">WEEKLY OVERVIEW</p>
+                      <h3 id="weekly-title">Weekly activity</h3>
+                    </div>
+                    <span class="chart-range" id="analytics-range"></span>
+                  </div>
+                  <p class="chart-description">Tasks completed each day</p>
+                  <div class="weekly-chart" id="weekly-chart" role="img" aria-label="Weekly task completion chart"></div>
+                  <div class="chart-footer">
+                    <span id="weekly-total">0 tasks completed in the last 7 days</span>
+                    <span class="chart-legend"><span class="legend-dot" aria-hidden="true"></span>Completed</span>
+                  </div>
+                  <p class="analytics-note">Daily history begins when a task is completed in TaskBuddy. Older completed tasks without a saved completion date aren’t included in the chart.</p>
+                </section>
+
+                <aside class="insight-card" aria-labelledby="insight-title">
+                  <span class="insight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" fill="currentColor"/></svg>
+                  </span>
+                  <p class="eyebrow panel-eyebrow">YOUR WEEKLY INSIGHT</p>
+                  <h3 id="insight-title">Most productive day</h3>
+                  <strong class="best-day" id="best-day">No completions yet</strong>
+                  <p class="best-day-caption" id="best-day-caption">Complete a task to start building your weekly history.</p>
+                  <span class="insight-decoration" aria-hidden="true">✦</span>
+                </aside>
+              </div>
+            </section>
+
+            <section class="task-panel" id="tasks-panel" aria-labelledby="tasks-title">
+              <div class="panel-heading">
+                <div><p class="eyebrow panel-eyebrow">YOUR WORKSPACE</p><h2 id="tasks-title">My tasks<span class="task-total-pill" id="task-total-pill">0</span></h2></div>
+              </div>
+              <form class="task-form" id="task-form">
+                <label class="visually-hidden" for="task-input">What needs to get done?</label>
+                <span class="input-plus" aria-hidden="true">+</span>
+                <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs to get done?" autocomplete="off" required>
+                <label class="visually-hidden" for="task-priority">Task priority</label>
+                <select id="task-priority" name="priority" aria-label="Task priority">
+                  <option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option>
+                </select>
+                <label class="visually-hidden" for="task-due-date">Task due date</label>
+                <input class="date-input" id="task-due-date" name="dueDate" type="date" aria-label="Task due date">
+                <button class="add-button" type="submit"><span>Add task</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </form>
+              <div class="task-toolbar">
+                <label class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="visually-hidden">Search tasks</span>
+                  <input id="task-search" type="search" placeholder="Search your tasks..." autocomplete="off">
+                  <kbd>/</kbd>
+                </label>
+                <div class="filter-group" role="group" aria-label="Filter tasks">
+                  <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All tasks</button>
+                  <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+                  <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+                </div>
+              </div>
+              <div class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></div>
+              <p class="storage-message" id="storage-message" role="status" aria-live="polite"></p>
+            </section>
+          </section>
+
+          <section class="calendar-view" id="calendar-view" hidden aria-labelledby="calendar-title">
+            <div class="calendar-heading">
+              <div>
+                <p class="eyebrow">YOUR SCHEDULE</p>
+                <h1 id="calendar-title">Calendar</h1>
+                <p>See what’s on your plate and plan your next move.</p>
+              </div>
+              <button class="calendar-today-button" id="calendar-today" type="button">Today</button>
+            </div>
+
+            <section class="calendar-card" aria-label="Monthly task calendar">
+              <div class="calendar-toolbar">
+                <div class="calendar-month-copy">
+                  <h2 id="calendar-month"></h2>
+                  <p id="calendar-task-summary"></p>
+                </div>
+                <div class="calendar-navigation" role="group" aria-label="Calendar month navigation">
+                  <button class="calendar-nav-button" id="calendar-previous" type="button" aria-label="Previous month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="calendar-nav-button" id="calendar-next" type="button" aria-label="Next month">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Calendar dates"></div>
+              <div class="calendar-legend" aria-label="Task status legend">
+                <span><i class="legend-status pending" aria-hidden="true"></i>Pending</span>
+                <span><i class="legend-status completed" aria-hidden="true"></i>Completed</span>
+                <span><i class="legend-status overdue" aria-hidden="true"></i>Overdue</span>
+              </div>
+            </section>
+
+            <section class="calendar-day-panel" aria-labelledby="calendar-day-title">
+              <div class="calendar-day-heading">
+                <div><p class="eyebrow">YOUR DAY</p><h2 id="calendar-day-title"></h2></div>
+                <span class="calendar-day-count" id="calendar-day-count"></span>
+              </div>
+              <div class="calendar-task-list" id="calendar-task-list" aria-live="polite" aria-relevant="additions removals text"></div>
+            </section>
+          </section>
+
+          <section class="settings-view" id="settings-view" hidden aria-labelledby="settings-title">
+            <div class="settings-heading"><p class="eyebrow">PREFERENCES</p><h1 id="settings-title">Settings</h1><p>Make TaskBuddy feel like your own.</p></div>
+            <article class="settings-card">
+              <div class="settings-card-icon" aria-hidden="true">◐</div>
+              <div class="settings-card-copy"><h2>Appearance</h2><p>Choose a light or dark workspace.</p></div>
+              <button class="settings-theme-button" id="settings-theme-toggle" type="button">Switch to dark mode</button>
+            </article>
+            <p class="settings-note">Your tasks and appearance preference are saved in this browser.</p>
+          </section>
+
+          <footer class="page-footer"><span>One thing at a time. You’ve got this.</span><span class="footer-heart" aria-hidden="true">♥</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
